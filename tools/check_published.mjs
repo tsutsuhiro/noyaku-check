@@ -3,12 +3,14 @@
 //   node tools/check_published.mjs <データの場所(URL かフォルダ)> [作物の数。省くと全部]
 //
 // 表は、データを作る側の実装が書き出したもの。画面は JSON-LD だけを読んで同じ区分を出す。
-// 作物と農薬の組ごとに、対象になる行があるかと、見つかり方を比べる。
+// 作物と農薬の組ごとに、対象になる行があるか、見つかり方、関係する行の数、
+// 2つの比べ方それぞれで従う行の数を比べる。
 
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 
 import { loadCrop } from "../src/load.js";
+import { STATUS_APPLIES } from "../src/judge.js";
 import { readCrop } from "../src/reading.js";
 
 const [place, limit] = process.argv.slice(2);
@@ -73,7 +75,12 @@ const table = parseCsv(await readText(info.rdf.replace("/rdf/", "/csv/") + "crop
 const expected = new Map();
 for (const row of table) {
   if (!expected.has(row.crop_code)) expected.set(row.crop_code, new Map());
-  expected.get(row.crop_code).set(row.registration_number, `${row.covered} ${row.found_by}`);
+  expected
+    .get(row.crop_code)
+    .set(
+      row.registration_number,
+      [row.covered, row.found_by, row.rows, row.rows_followed, row.rows_followed_per_pest].join(" "),
+    );
 }
 
 const chosen = limit ? crops.slice(0, Number(limit)) : crops;
@@ -83,7 +90,13 @@ for (const [code, name] of chosen) {
   const { cropUri, cropDocument, rowDocuments } = await loadCrop(read, info, code, available);
   const products = readCrop(cropDocument, cropUri, rowDocuments);
   const wanted = expected.get(code) ?? new Map();
-  const got = new Map(products.map((p) => [p.number, `${p.covered} ${p.foundBy}`]));
+  const followed = (rows, reading) => rows.filter((row) => row[reading] === STATUS_APPLIES).length;
+  const got = new Map(
+    products.map((p) => [
+      p.number,
+      [p.covered, p.foundBy, p.rows.length, followed(p.rows, "strict"), followed(p.rows, "perPest")].join(" "),
+    ]),
+  );
   for (const number of new Set([...wanted.keys(), ...got.keys()])) {
     pairs += 1;
     if (wanted.get(number) !== got.get(number)) {
