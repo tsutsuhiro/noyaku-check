@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>この作物に使える農薬</title>
+<meta name="description" content="作物を選ぶと、適用表でその作物が対象になっている農薬を、作物群の名前で書かれたものも含めて一覧にします。農薬適用作物LOD を読んで動く画面です。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header"><div class="inner">
+<a class="site-name" href="./">この作物に使える農薬</a>
+<nav class="site-nav" aria-label="関連するページ">
+<a href="#how">この画面の仕組み</a>
+<a href="https://tsutsuhiro.github.io/noyaku-rules-lod/">使っているデータ</a>
+<a href="https://github.com/tsutsuhiro/noyaku-check">ソースコード</a>
+</nav></div></header>
+<main>
+<h1>この作物に使える農薬</h1>
+<p class="lead">作物を選ぶと、適用表でその作物が対象になっている農薬を一覧にします。「野菜類」のような作物群の名前で書かれた農薬も、漏らさず含めます。</p>
+<p class="notice">この画面は、農薬の登録の内容を調べやすくしたものです。農薬を使う前には、必ずその農薬のラベルで使い方を確認してください。</p>
+<form id="form" class="lookup">
+<label>作物<input id="crop" list="crops" required autocomplete="off" placeholder="例: ブロッコリー"></label>
+<label>病害虫・雑草の名前(任意)<input id="pest" autocomplete="off" placeholder="例: アオムシ"></label>
+<label>用途(任意)<select id="use"><option value="">すべて</option></select></label>
+<label>使用日(任意)<input id="useDate" type="date"></label>
+<label>収穫日(任意)<input id="harvestDate" type="date"></label>
+<button>調べる</button>
+</form>
+<p class="count">例: <a href="?crop=ブロッコリー">ブロッコリー</a>、<a href="?crop=ブロッコリー&amp;pest=アオムシ">ブロッコリーのアオムシ</a>、<a href="?crop=畑わさび&amp;product=20624&amp;use=2027-06-03&amp;harvest=2027-06-08">畑わさびとランマンフロアブル(収穫5日前の使用)</a></p>
+<datalist id="crops"></datalist>
+<p id="message" role="status"></p>
+<section id="result" hidden>
+<h2 id="heading"></h2>
+<p id="summary" class="summary"></p>
+<p id="check"></p>
+<p id="shown" class="count"></p>
+<div class="scroll"><table id="list"></table></div>
+<details id="others">
+<summary id="othersTitle"></summary>
+<p>適用表に、この作物に関係する行はありますが、対象になる行がない農薬です。「判断できない作物名の行だけ」の農薬は、対象かどうかをこの画面では決められません。農薬のラベルで確認してください。</p>
+<div class="scroll"><table id="otherList"></table></div>
+</details>
+<p id="read" class="count"></p>
+</section>
+<h2 id="how">この画面の仕組み</h2>
+<p>この画面は、<a href="https://tsutsuhiro.github.io/noyaku-rules-lod/">農薬適用作物LOD</a> が公開している JSON-LD だけを読んで動きます。自分のデータは持っていません。</p>
+<ol>
+<li>選んだ作物の文書を読み、適用表のどの作物名が、その作物を対象に含むかの判定を取り出します。</li>
+<li>判定のあった作物名ごとに、その作物名の適用表の行を読みます。</li>
+<li>農薬ごとに行をまとめ、どの行に従うかを決めます。同じ農薬の適用表に、作物そのものの名前の行と作物群の名前の行の両方があるときは、作物そのものの名前の行に従います。</li>
+</ol>
+<p>表示する判定と行は、それぞれ農薬適用作物LOD の URI にリンクしています。入力した内容は、どこにも送りません。</p>
+<p>この画面の結果が、農薬適用作物LOD の表(crop_pesticides.csv)と同じになることを、全部の作物と農薬の組で検査しています。</p>
+</main>
+<footer class="site-footer">
+<p>データ: <a href="https://tsutsuhiro.github.io/noyaku-rules-lod/">農薬適用作物LOD</a><span id="snapshot"></span>(<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>)。出典:「農薬登録情報提供システム」(農林水産省)(<a href="https://pesticide.maff.go.jp/">https://pesticide.maff.go.jp/</a>)を加工して作成。農林水産省が作成・保証したものではありません。</p>
+<p>この画面のプログラムは MIT License です(<a href="https://github.com/tsutsuhiro/noyaku-check">https://github.com/tsutsuhiro/noyaku-check</a>)。</p>
+</footer>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>
