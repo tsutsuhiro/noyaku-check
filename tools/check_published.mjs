@@ -20,9 +20,22 @@ if (!place) {
 }
 const remote = /^https?:/.test(place);
 
+// 通信が途中で切れたときに備えて、3回まで読み直す。
+async function request(url, tries = 3) {
+  for (let attempt = 1; ; attempt += 1) {
+    try {
+      const response = await fetch(url);
+      if (response.status < 500 || attempt === tries) return response;
+    } catch (error) {
+      if (attempt === tries) throw error;
+    }
+    await new Promise((resolve) => setTimeout(resolve, 1000 * attempt));
+  }
+}
+
 async function readText(relative, optional = false) {
   if (remote) {
-    const response = await fetch(new URL(relative, place));
+    const response = await request(new URL(relative, place));
     if (response.status === 404 && optional) return null;
     if (!response.ok) throw new Error(`${relative}: ${response.status}`);
     return response.text();
