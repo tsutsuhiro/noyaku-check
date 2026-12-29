@@ -73,7 +73,7 @@ test("excluded and undecided names do not cover the crop", () => {
   const rows = judge({ "@graph": [row("a", "x", "p"), row("b", "u", "p")] }, crop, TARGET);
   assert.deepEqual(rows.map((r) => r.strict), [STATUS_EXCLUDED, STATUS_UNINTERPRETED]);
   assert.match(conclusion(rows), /ラベルで確認/);
-  assert.match(conclusion(rows.slice(0, 1)), /見つかりませんでした/);
+  assert.match(conclusion(rows.slice(0, 1)), /0 件です/);
 });
 
 test("a plain covering row gives a plain conclusion", () => {

@@ -99,9 +99,9 @@ export function unreadableRows(productDocument) {
 const REVIEW = "農薬のラベルで確認してください。";
 
 // 画面に出す1行ぶんの結論。確信が持てないときは、ラベルで確認するよう求める。
-// unreadable は、その農薬の、作物名を判定できない行。あれば「見つかりません」とは言わない。
+// unreadable は、その農薬の、作物名を判定できない行。あれば、ラベルでの確認を求める。
 export function conclusion(rows, unreadable = []) {
-  const nothing = unreadable.length > 0 ? REVIEW : "この作物を対象にした行は見つかりませんでした。";
+  const nothing = unreadable.length > 0 ? REVIEW : "この作物を対象にした行は 0 件です。";
   if (rows.length === 0) return nothing;
   const applying = rows.filter((row) => row.strict === STATUS_APPLIES || row.perPest === STATUS_APPLIES);
   const undecided = rows.some((row) => row.strict === STATUS_UNINTERPRETED);

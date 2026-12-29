@@ -78,7 +78,7 @@ export function readCrop(cropDocument, cropUri, rowDocuments) {
   return found.sort((a, b) => Number(a.number) - Number(b.number));
 }
 
-// 一覧の上に出す数。作物の名前で調べるだけでは見つからない農薬の数を含む。
+// 一覧の上に出す数。作物の名前で調べるだけでは見落とす農薬の数を含む。
 export function summarize(products) {
   const covered = products.filter((product) => product.covered);
   const byOwnName = covered.filter((product) => product.foundBy === "own_name").length;

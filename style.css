@@ -20,8 +20,13 @@ body {
   color: var(--ink);
   font-family: system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", sans-serif;
   line-height: 1.7;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
+  line-break: strict;
+  word-break: auto-phrase;
+  text-wrap: pretty;
 }
+h1, h2, h3, .summary { text-wrap: balance; }
+pre, code, textarea, .uri { word-break: normal; }
 a { color: var(--accent); text-underline-offset: 0.15em; }
 a:hover { text-decoration-thickness: 2px; }
 a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible {

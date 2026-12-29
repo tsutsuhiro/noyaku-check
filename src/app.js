@@ -179,7 +179,7 @@ async function show(input) {
   element("result").hidden = true;
   const code = cropByName.get(normalize(input.crop));
   if (!code) {
-    element("message").textContent = "この名前の作物は、データにありません。候補から選んでください。";
+    element("message").textContent = "候補にある作物の名前を選んでください。";
     return;
   }
   if (loaded?.code !== code) {
@@ -205,10 +205,10 @@ async function show(input) {
   const share = summary.covered === 0 ? 0 : Math.round((summary.byGroupNameOnly / summary.covered) * 100);
   element("summary").textContent =
     summary.covered === 0
-      ? `${name}が対象になる農薬は、見つかりませんでした。`
+      ? `${name}が対象になる農薬は 0 件です。`
       : `${name}が対象になる農薬は ${summary.covered.toLocaleString()} 件です。` +
-        `このうち ${summary.byGroupNameOnly.toLocaleString()} 件(${share}%)は、適用表に作物群の名前でしか書かれていません。` +
-        "作物の名前で調べるだけでは見つからない農薬です。";
+        `このうち ${summary.byGroupNameOnly.toLocaleString()} 件(${share}%)は、適用表に作物群の名前だけで書かれています。` +
+        "作物の名前で調べるだけでは見落とす農薬です。";
   element("check").textContent =
     summary.needsCheck === 0
       ? ""
@@ -257,7 +257,7 @@ function run() {
   if (values.product) parameters.set("product", values.product);
   history.replaceState(null, "", `?${parameters}`);
   show(values).catch((error) => {
-    element("message").textContent = `読み込めませんでした(${error.message})。`;
+    element("message").textContent = `読み込みに失敗しました(${error.message})。`;
   });
 }
 
@@ -277,6 +277,6 @@ if (query.get("crop")) {
   element("harvestDate").value = query.get("harvest") ?? "";
   const kind = query.get("kind") ?? "";
   show({ ...input(), use: kind }).catch((error) => {
-    element("message").textContent = `読み込めませんでした(${error.message})。`;
+    element("message").textContent = `読み込みに失敗しました(${error.message})。`;
   });
 }
