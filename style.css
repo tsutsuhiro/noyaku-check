@@ -132,3 +132,4 @@ table.rows td:nth-child(3) { min-width: 13rem; }
 #list td:nth-child(5) { min-width: 12rem; }
 #list td:nth-child(2), #otherList td:nth-child(2) { white-space: nowrap; }
 #list td:nth-child(3), #otherList td:nth-child(3) { min-width: 9rem; }
+.nowrap { white-space: nowrap; }
