@@ -133,3 +133,6 @@ table.rows td:nth-child(3) { min-width: 13rem; }
 #list td:nth-child(2), #otherList td:nth-child(2) { white-space: nowrap; }
 #list td:nth-child(3), #otherList td:nth-child(3) { min-width: 9rem; }
 .nowrap { white-space: nowrap; }
+figure { margin: 1rem 0; }
+figcaption { font-size: 0.85rem; color: var(--muted); }
+.video video { display: block; width: 100%; max-width: 960px; height: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); }

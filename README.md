@@ -85,4 +85,6 @@ http://localhost:8000/ を開きます。手元に置いたデータで確かめ
 
 プログラムは MIT License です。表示するデータは農薬適用作物LOD(CC BY 4.0)です。
 
+ページの動画(`problem.mp4`、20 秒、音声なし)は、農薬適用作物LOD のリポジトリの `video/` にあるプログラムで描いています(Go と [Ebitengine](https://ebitengine.org/)、`--video app-problem`)。数字は同じリポジトリの `video/facts.json` から読みます。
+
 文を文節の切れ目で折り返すために、[BudouX](https://github.com/google/budoux) の日本語のモデルを `src/vendor/budoux/` に入れています。BudouX は Apache License 2.0 です(同じフォルダの LICENSE)。
