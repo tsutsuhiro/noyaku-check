@@ -1,8 +1,8 @@
-// 画面の読み方が、公開されている表(crop_pesticides.csv)と同じ結果になるかを調べる。
+// アプリケーションの読み方が、公開されている表(crop_pesticides.csv)と同じ結果になるかを調べる。
 //
 //   node tools/check_published.mjs <データの場所(URL かフォルダ)> [作物の数。省くと全部]
 //
-// 表は、データを作る側の実装が書き出したもの。画面は JSON-LD だけを読んで同じ区分を出す。
+// 表は、データを作る側の実装が書き出したもの。アプリケーションは JSON-LD だけを読んで同じ区分を出す。
 // 作物と農薬の組ごとに、対象になる行があるか、見つかり方、関係する行の数、
 // 2つの比べ方それぞれで従う行の数を比べる。
 
@@ -113,7 +113,7 @@ for (const [code, name] of chosen) {
   for (const number of new Set([...wanted.keys(), ...got.keys()])) {
     pairs += 1;
     if (wanted.get(number) !== got.get(number)) {
-      different.push(`${name} ${number}: 表 ${wanted.get(number)} / 画面 ${got.get(number)}`);
+      different.push(`${name} ${number}: 表 ${wanted.get(number)} / アプリケーション ${got.get(number)}`);
     }
   }
 }
