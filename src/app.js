@@ -2,6 +2,7 @@ import { DATA } from "./config.js";
 import { DAYS_OUTSIDE, STATUS_APPLIES, STATUS_OVERRIDDEN, compareDays, daysBetween } from "./judge.js";
 import { loadCrop } from "./load.js";
 import { FOUND_BY_LABELS, filterProducts, readCrop, summarize } from "./reading.js";
+import { keepWhole } from "./wrap.js";
 
 const element = (id) => document.getElementById(id);
 const normalize = (value) => value.normalize("NFKC").trim();
@@ -26,6 +27,7 @@ const [info, crops, rowFiles] = await Promise.all([
   read("index/crops.json"),
   read("index/row_files.json"),
 ]);
+keepWhole(crops.map(([, name]) => name));
 const available = new Set(rowFiles);
 const cropByName = new Map(crops.map(([code, name]) => [normalize(name), code]));
 element("crops").append(...crops.map(([, name]) => new Option(name)));
